@@ -40,8 +40,8 @@ To update it, run `git pull` in the `scrobble-marker` folder, or unzip the new `
 With a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/):
 
 1. Let the manager run scripts: on its **Details** page in `brave://extensions`, turn on **Allow User Scripts** (before Chrome 138, turn on **Developer mode** instead).
-2. Install [scrobble-marker.user.js](https://raw.githubusercontent.com/frznn/scrobble-marker/master/extension/scrobble-marker.user.js).
-3. For Bandcamp, also install [media-info.user.js](https://raw.githubusercontent.com/frznn/scrobble-marker/master/extension/media-info.user.js).
+2. Install [Scrobble marker](https://greasyfork.org/en/scripts/610159-scrobble-marker).
+3. For Bandcamp, also install [Media info for music sites](https://greasyfork.org/en/scripts/610160-media-info-for-music-sites).
 4. Reload any music tab already open. If Bandcamp's first page after installing shows no details, reload that one too.
 
 The add-on reaches only the sites it lists, whereas a userscript manager can usually reach every site you visit.
@@ -96,6 +96,8 @@ To release a version:
    git push origin master v<version>
    ```
 3. Create a GitHub release from the tag, with the ZIP attached.
+
+Greasy Fork picks up the new scripts from `master` by itself.
 
 ## Licence
 
