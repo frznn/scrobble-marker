@@ -1,0 +1,27 @@
+#!/bin/sh
+# Rescrobbled filter: scrobble only the tracks that Scrobble marker marked.
+# https://github.com/frznn/scrobble-marker
+#
+# Rescrobbled runs this before every status update and scrobble, with artist, title, album and
+# genres on consecutive stdin lines. It sends the artist, title and album printed back, and ignores
+# the track when nothing is printed.
+#
+# Scrobble marker, in the browser, puts U+2063 INVISIBLE SEPARATOR at the start of the title of
+# every track played on the sites it lists. A title without it comes from any other site.
+
+MARK=$(printf '\342\201\243')   # U+2063 in UTF-8
+
+IFS= read -r artist || exit 0
+IFS= read -r title || exit 0
+IFS= read -r album || album=
+
+# Unmarked: not a listed site, so print nothing.
+case $title in
+	"$MARK"*) title=${title#"$MARK"} ;;
+	*) exit 0 ;;
+esac
+# Marked but untitled (the marker alone): nothing worth scrobbling.
+[ -n "$title" ] || exit 0
+
+# The marker is never sent. Rescrobbled drops an empty album.
+printf '%s\n%s\n%s\n' "$artist" "$title" "$album"
