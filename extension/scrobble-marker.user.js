@@ -1,0 +1,84 @@
+// ==UserScript==
+// @name         Scrobble marker
+// @namespace    https://github.com/frznn/scrobble-marker
+// @version      1.0.0
+// @description  Marks the tracks played on chosen music sites, so that rescrobbled's filter can scrobble only those (Linux).
+// @author       frznn
+// @license      MIT
+// @homepageURL  https://github.com/frznn/scrobble-marker
+// @supportURL   https://github.com/frznn/scrobble-marker/issues
+// @match        https://tidal.com/*
+// @match        https://listen.tidal.com/*
+// @match        https://music.youtube.com/*
+// @match        https://bandcamp.com/*
+// @match        https://*.bandcamp.com/*
+// @run-at       document-start
+// @inject-into  page
+// @grant        none
+// @noframes
+// ==/UserScript==
+
+// Puts an invisible marker, U+2063 INVISIBLE SEPARATOR, at the start of every track title the page
+// announces through the Media Session API. The same file is a userscript and, through
+// manifest.json, a content script of the add-on; both run it in the page's own world.
+//
+// Why: a Chromium browser announces over MPRIS, the Linux desktop's "now playing" interface, the
+// track a page is playing but not the site it comes from, and all its tabs and profiles share one
+// player. An MPRIS scrobbler such as rescrobbled therefore cannot tell Tidal from YouTube. The
+// filter (filter-script) keeps only titles that start with the marker, and strips it.
+//
+// To mark another site, add its address to the @match lines above and to manifest.json (a test
+// checks that the two agree). A site that announces no track also needs an adapter in
+// media-info.user.js.
+
+(() => {
+	'use strict';
+
+	const MARK = String.fromCharCode(0x2063); // U+2063 INVISIBLE SEPARATOR
+
+	// --- The originals: without them there is nothing to wrap, and the page is left alone. ---
+	const title = Object.getOwnPropertyDescriptor(globalThis.MediaMetadata?.prototype ?? {}, 'title');
+	const metadata = Object.getOwnPropertyDescriptor(globalThis.MediaSession?.prototype ?? {}, 'metadata');
+	if (!title?.get || !title?.set || !metadata?.get || !metadata?.set) return;
+
+	// Marking is idempotent, so a title set twice, or an object assigned twice, carries one marker.
+	const mark = (v) => {
+		const s = String(v ?? '');
+		return s.startsWith(MARK) ? s : MARK + s;
+	};
+	const unmark = (v) => (typeof v === 'string' && v.startsWith(MARK) ? v.slice(MARK.length) : v);
+
+	// A title reaches the browser by two routes: `metadata.title = ...` on an object already set, and
+	// `mediaSession.metadata = new MediaMetadata({title, ...})`, whose constructor bypasses the title
+	// setter. Both are wrapped.
+
+	// --- metadata.title = ...: store the marked title, show the page its own, so that a site which
+	// compares it with its own copy sees no change. ---
+	Object.defineProperty(MediaMetadata.prototype, 'title', {
+		configurable: true,
+		enumerable: title.enumerable,
+		get() {
+			return unmark(title.get.call(this));
+		},
+		set(v) {
+			title.set.call(this, mark(v));
+		},
+	});
+
+	// --- mediaSession.metadata = new MediaMetadata(...): mark the title it was built with. ---
+	Object.defineProperty(MediaSession.prototype, 'metadata', {
+		configurable: true,
+		enumerable: metadata.enumerable,
+		get() {
+			return metadata.get.call(this);
+		},
+		set(m) {
+			if (m instanceof MediaMetadata) title.set.call(m, mark(title.get.call(m)));
+			metadata.set.call(this, m);
+		},
+	});
+
+	// --- A track announced before this script ran: a userscript manager may start it late. ---
+	const current = navigator.mediaSession?.metadata;
+	if (current) title.set.call(current, mark(title.get.call(current)));
+})();

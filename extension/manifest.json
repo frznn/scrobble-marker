@@ -1,0 +1,22 @@
+{
+	"manifest_version": 3,
+	"name": "Scrobble marker",
+	"version": "1.0.0",
+	"description": "Marks the tracks played on chosen music sites, so that rescrobbled's filter can scrobble only those.",
+	"homepage_url": "https://github.com/frznn/scrobble-marker",
+	"minimum_chrome_version": "111",
+	"content_scripts": [
+		{
+			"matches": [
+				"https://tidal.com/*",
+				"https://listen.tidal.com/*",
+				"https://music.youtube.com/*",
+				"https://bandcamp.com/*",
+				"https://*.bandcamp.com/*"
+			],
+			"js": ["scrobble-marker.user.js"],
+			"run_at": "document_start",
+			"world": "MAIN"
+		}
+	]
+}
