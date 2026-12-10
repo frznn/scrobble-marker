@@ -14,10 +14,10 @@ const header = (source) => {
 	return fields;
 };
 
-test('the add-on loads the script', () => {
+test('the add-on loads the two scripts', () => {
 	assert.deepEqual(
 		manifest.content_scripts.flatMap((c) => c.js),
-		['scrobble-marker.user.js'],
+		['scrobble-marker.user.js', 'media-info.user.js'],
 	);
 });
 

@@ -17,6 +17,15 @@
 			"js": ["scrobble-marker.user.js"],
 			"run_at": "document_start",
 			"world": "MAIN"
+		},
+		{
+			"matches": [
+				"https://bandcamp.com/*",
+				"https://*.bandcamp.com/*"
+			],
+			"js": ["media-info.user.js"],
+			"run_at": "document_start",
+			"world": "MAIN"
 		}
 	]
 }
