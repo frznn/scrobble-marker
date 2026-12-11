@@ -4,10 +4,10 @@ Scrobble to Last.fm or ListenBrainz only from the music sites you choose, with a
 
 Rescrobbled scrobbles whatever the browser plays, but the browser doesn't say which site is playing, so a YouTube video is scrobbled along with your music. Scrobble marker fixes that in two parts:
 
-1. **In the browser**, a script puts an invisible character at the start of the title of every track played on the sites it lists.
+1. **In the browser**, a script puts an invisible character at the start of the title of every track played on the sites you turn on.
 2. **In rescrobbled**, a filter scrobbles only the titles that start with that character, and removes it.
 
-The sites listed are **Tidal**, **YouTube Music** and **Bandcamp**; you can [add others](#adding-a-site).
+It knows **Tidal**, **YouTube Music** and **Bandcamp**, and you can [add others](#adding-a-site). In the add-on you turn each on or off.
 
 A second script, **Media info**, supplies the title, artist and album on sites that don't give them to the browser: Bandcamp's album and track pages, for now. Installed as a userscript, it is useful without rescrobbled too, since your desktop's media controls then show the right track.
 
@@ -32,8 +32,9 @@ From then on, rescrobbled scrobbles only marked tracks. That goes for every play
 1. Open `brave://extensions` (`chrome://extensions` in Chrome) in the profile you play music in, and turn on **Developer mode**.
 2. Press **Load unpacked** and pick the `extension` folder inside the `scrobble-marker` folder. The browser runs the add-on from that folder, so it must stay there.
 3. Reload any music tab already open.
+4. To choose the sites, press the add-on's button in the toolbar (under the puzzle-piece icon until you pin it), or **Extension options** on its **Details** page. Turning a service on asks the browser for access to its address.
 
-To update it, run `git pull` in the `scrobble-marker` folder, or unzip the new `scrobble-marker.zip` where you unzipped the first, replacing its files. Then press **Reload** on the add-on in `brave://extensions`, and reload the music tabs.
+To update it, run `git pull` in the `scrobble-marker` folder, or unzip the new `scrobble-marker.zip` where you unzipped the first, replacing its files. Then press **Reload** on the add-on in `brave://extensions`, and reload the music tabs. Your choice of sites is kept, as long as the add-on stays in the same folder.
 
 ### The browser part, as userscripts
 
@@ -44,29 +45,24 @@ With a userscript manager such as [Violentmonkey](https://violentmonkey.github.i
 3. For Bandcamp, also install [Media info for music sites](https://greasyfork.org/en/scripts/610160-media-info-for-music-sites).
 4. Reload any music tab already open. If Bandcamp's first page after installing shows no details, reload that one too.
 
-The add-on reaches only the sites it lists, whereas a userscript manager can usually reach every site you visit.
+The script runs on every service it knows. To leave one out, add its address as an exclude in the script's settings in your userscript manager, such as `https://music.youtube.com/*` for YouTube Music.
+
+The add-on runs only on the sites you turn on. It asks for access to one site at a time, when you turn it on, and gives it back when you turn the site off; Tidal, YouTube Music and Bandcamp it can reach from installation, as before. A userscript manager, by contrast, can usually reach every site you visit.
 
 ## Is it working?
 
-Play a track and watch rescrobbled's log: `journalctl --user -u rescrobbled -f` if it runs as a service, otherwise the terminal it runs in. A track from a listed site shows "Status updated", then "Track submitted" after half the track or 4 minutes, whichever comes first; any other shows "Track ignored".
+Play a track and watch rescrobbled's log: `journalctl --user -u rescrobbled -f` if it runs as a service, otherwise the terminal it runs in. A track from a site that is on shows "Status updated", then "Track submitted" after half the track or 4 minutes, whichever comes first; any other shows "Track ignored".
 
-If a listed site's tracks are ignored, check that the browser part is enabled in that browser profile, and that a userscript manager is allowed to run scripts, then reload the tab. If nothing is logged, rescrobbled isn't following your browser: check `player-whitelist` in its configuration.
+If a site's tracks are ignored, check that the site is on and the browser part enabled in that browser profile, and that a userscript manager is allowed to run scripts, then reload the tab. If nothing is logged, rescrobbled isn't following your browser: check `player-whitelist` in its configuration.
 
 ## Adding a site
 
-Play something on the site and look at your desktop's media controls.
+Play something on the site and look at your desktop's media controls. If they show the track's title and artist, the site needs only its address:
 
-- **They show the track's title and artist:** the site needs only the marker. Add its address to the `@match` lines of `extension/scrobble-marker.user.js` and to `extension/manifest.json`.
-- **They show the page's title:** the site also needs a function in `SITES`, in `extension/media-info.user.js`, that finds the track playing. Bandcamp's is the example. Add the address to that script's `@match` lines and manifest entry as well.
-- **It's an artist's Bandcamp page on an address of its own:** no function is needed. Add its address for both scripts.
+- **Add-on:** in its settings, paste the site's address under **Other sites** and press **Add**, then reload the site's tab. An artist's Bandcamp page on an address of its own is added the same way.
+- **Userscripts:** add the site's address as a match in Scrobble marker's settings in your userscript manager, and for an artist's Bandcamp page in Media info's too.
 
-For the add-on, then press **Reload** on it in `brave://extensions` and reload the site's tab.
-
-**The easiest way to keep a site is to [ask for it](https://github.com/frznn/scrobble-marker/issues) or send a pull request**: it then comes with the next release. If you add one for yourself only, keep it through updates like this:
-
-- **Add-on, with git:** run `git stash`, `git pull` and `git stash pop`.
-- **Add-on, from the ZIP:** make the changes again after unzipping, since it overwrites them.
-- **Userscripts:** don't edit the script. Add the site's address as a match in the script's settings in your userscript manager. A site that needs a new function has to be asked for, as above.
+If they show the page's title instead, the site also needs a function in `SITES`, in `extension/media-info.user.js`, that finds the track playing; Bandcamp's is the example. [Ask for it](https://github.com/frznn/scrobble-marker/issues) or send a pull request. A service added to `extension/sites.js` comes to everyone with the next release.
 
 ## Limits
 
@@ -79,15 +75,17 @@ For the add-on, then press **Reload** on it in `brave://extensions` and reload t
 
 ## Privacy
 
-The scripts run only on the listed sites, send nothing anywhere and store nothing.
+The scripts run only on the sites that are on, and send nothing anywhere. The add-on stores only your choice of sites, and any access it still has to give back, in your browser.
 
 ## Development
 
-Run the tests with `node --test` (Node 20 or later; no dependencies).
+Run the tests with `node --test` (Node 22.7 or later, which loads `extension/sites.js` as a module; no dependencies).
+
+The services are listed once, in `extension/sites.js`, with their addresses; the tests hold the manifest's required sites and the scripts' `@match` lines to that list.
 
 To release a version:
 
-1. Set it in the manifest and in both scripts' headers, and commit.
+1. Set it in the manifest and in both scripts' headers, and commit. Say in the release notes what changes for the users of the scripts, who get it unasked.
 2. Tag it, build the ZIP, and push:
 
    ```sh
@@ -101,4 +99,4 @@ Greasy Fork picks up the new scripts from `master` by itself.
 
 ## Licence
 
-[MIT](LICENSE). Not affiliated with rescrobbled or with the sites it lists.
+[MIT](LICENSE). Not affiliated with rescrobbled or with the services it lists.

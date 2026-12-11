@@ -17,12 +17,13 @@
 
 // Announces, through the Media Session API, the track playing on a site that does not announce it
 // itself, so that the desktop's media controls and scrobblers show the track and its artist instead
-// of the page's title. The same file is a userscript and, through manifest.json, a content script
-// of the add-on; both run it in the page's own world. It works with or without
+// of the page's title. The same file is a userscript and a content script of the add-on, which
+// registers it on Bandcamp and on the sites added in its settings (background.js); both run it in
+// the page's own world. It works with or without
 // scrobble-marker.user.js, which marks whatever the page announces, this script's tracks included.
 //
-// To add a site: write its function in SITES, and add its address to the @match lines above and to
-// manifest.json (a test checks that the two agree).
+// To add a site: write its function in SITES, mark its service `mediaInfo` in sites.js, and add its
+// address to the @match lines above (a test holds them to sites.js).
 
 (() => {
 	'use strict';

@@ -1,0 +1,48 @@
+/* The settings page: follows the browser's light or dark theme. */
+:root {
+	color-scheme: light dark;
+	font: 15px/1.45 system-ui, sans-serif;
+}
+main {
+	max-width: 36rem;
+	margin: 2rem auto;
+	padding: 0 1rem;
+}
+h1 {
+	font-size: 1.5rem;
+}
+h2 {
+	font-size: 1.1rem;
+	margin-top: 2rem;
+}
+.hint {
+	opacity: 0.75;
+	font-size: 0.9rem;
+}
+ul {
+	list-style: none;
+	padding: 0;
+}
+li {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.3rem 0;
+}
+li button,
+form button {
+	margin-left: auto;
+}
+form {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+input[type='text'] {
+	flex: 1;
+	padding: 0.3rem 0.4rem;
+	font: inherit;
+}
+#message {
+	min-height: 1.4em;
+}

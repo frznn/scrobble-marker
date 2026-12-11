@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Scrobble marker — sites</title>
+	<link rel="stylesheet" href="settings.css">
+	<script type="module" src="settings.js"></script>
+</head>
+<body>
+	<main>
+		<h1>Scrobble marker</h1>
+		<p>Tracks played on the sites turned on here are marked, so that rescrobbled's filter scrobbles them. Reload a site's open tabs after a change.</p>
+
+		<h2>Services</h2>
+		<p class="hint">Turning one on asks the browser for access to its address. If the service already scrobbles to Last.fm by a link of its own, leave it off, or each track is counted twice.</p>
+		<ul id="services"></ul>
+
+		<h2>Other sites</h2>
+		<p class="hint">A site that announces the track it plays, or an artist's Bandcamp page on an address of its own. Paste its address as it shows when it plays.</p>
+		<ul id="hosts"></ul>
+		<form id="add">
+			<label for="address">Address</label>
+			<input id="address" type="text" placeholder="music.example.com" autocomplete="off" spellcheck="false">
+			<button type="submit">Add</button>
+		</form>
+		<p id="message" role="status"></p>
+	</main>
+</body>
+</html>

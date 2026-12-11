@@ -19,17 +19,17 @@
 // ==/UserScript==
 
 // Puts an invisible marker, U+2063 INVISIBLE SEPARATOR, at the start of every track title the page
-// announces through the Media Session API. The same file is a userscript and, through
-// manifest.json, a content script of the add-on; both run it in the page's own world.
+// announces through the Media Session API. The same file is a userscript and a content script of
+// the add-on, which registers it on the sites turned on in its settings (background.js); both run
+// it in the page's own world.
 //
 // Why: a Chromium browser announces over MPRIS, the Linux desktop's "now playing" interface, the
 // track a page is playing but not the site it comes from, and all its tabs and profiles share one
 // player. An MPRIS scrobbler such as rescrobbled therefore cannot tell Tidal from YouTube. The
 // filter (filter-script) keeps only titles that start with the marker, and strips it.
 //
-// To mark another site, add its address to the @match lines above and to manifest.json (a test
-// checks that the two agree). A site that announces no track also needs an adapter in
-// media-info.user.js.
+// The @match lines above are every service in sites.js, which a test holds them to. A site that
+// announces no track also needs a function in media-info.user.js.
 
 (() => {
 	'use strict';
