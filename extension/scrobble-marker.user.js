@@ -2,7 +2,7 @@
 // @name         Scrobble marker
 // @namespace    https://github.com/frznn/scrobble-marker
 // @version      1.0.0
-// @description  Marks the tracks played on chosen music sites, so that rescrobbled's filter can scrobble only those (Linux).
+// @description  Marks the tracks played on Tidal, YouTube Music, Bandcamp, Spotify, Apple Music, Amazon Music, Deezer, SoundCloud and Qobuz, so that rescrobbled's filter can scrobble only those (Linux).
 // @author       frznn
 // @license      MIT
 // @homepageURL  https://github.com/frznn/scrobble-marker
@@ -12,6 +12,23 @@
 // @match        https://music.youtube.com/*
 // @match        https://bandcamp.com/*
 // @match        https://*.bandcamp.com/*
+// @match        https://open.spotify.com/*
+// @match        https://music.apple.com/*
+// @match        https://music.amazon.com/*
+// @match        https://music.amazon.co.uk/*
+// @match        https://music.amazon.de/*
+// @match        https://music.amazon.fr/*
+// @match        https://music.amazon.it/*
+// @match        https://music.amazon.es/*
+// @match        https://music.amazon.ca/*
+// @match        https://music.amazon.com.au/*
+// @match        https://music.amazon.co.jp/*
+// @match        https://music.amazon.in/*
+// @match        https://music.amazon.com.br/*
+// @match        https://music.amazon.com.mx/*
+// @match        https://www.deezer.com/*
+// @match        https://soundcloud.com/*
+// @match        https://play.qobuz.com/*
 // @run-at       document-start
 // @inject-into  page
 // @grant        none

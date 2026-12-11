@@ -179,3 +179,30 @@ test('a removal drops every choice that uses the same pattern, and only those', 
 	// "All sites" taken away is not the same pattern as any of them.
 	assert.deepEqual(dropRemoved(c, ['https://*/*']), c);
 });
+
+// --- The services added in 1.1.0 -----------------------------------------------------------------
+
+test('the services added in 1.1.0 start off, and are asked for', () => {
+	const added = ['spotify', 'apple-music', 'amazon-music', 'deezer', 'soundcloud', 'qobuz'];
+	assert.deepEqual(
+		SERVICES.map((s) => s.id),
+		[...FIRST, ...added],
+	);
+	for (const id of added) assert.ok(!service(id).on && !service(id).mediaInfo, id);
+	assert.equal(serviceCovering('music.amazon.de').id, 'amazon-music');
+	assert.equal(serviceCovering('play.qobuz.com').id, 'qobuz');
+});
+
+test('Amazon Music is on only with all twelve addresses', () => {
+	const amazon = service('amazon-music').matches;
+	assert.equal(amazon.length, 12);
+	const choice = { services: ['amazon-music'], hosts: [] };
+	assert.deepEqual(plan(choice, grants(...amazon)).marker, amazon);
+	assert.deepEqual(plan(choice, grants(...amazon.slice(1))).marker, []);
+});
+
+test('a Qobuz host added by hand gives way to Qobuz once it is on, keeping the grant', () => {
+	const qobuz = service('qobuz').matches;
+	const p = plan({ services: ['qobuz'], hosts: ['play.qobuz.com'] }, grants(...qobuz));
+	assert.deepEqual([p.choice, p.marker, p.giveBack], [{ services: ['qobuz'], hosts: [] }, qobuz, []]);
+});

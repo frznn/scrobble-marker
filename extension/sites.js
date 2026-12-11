@@ -20,6 +20,18 @@ export const SERVICES = [
 		mediaInfo: true,
 		matches: ['https://bandcamp.com/*', 'https://*.bandcamp.com/*'],
 	},
+	{ id: 'spotify', name: 'Spotify', matches: ['https://open.spotify.com/*'] },
+	{ id: 'apple-music', name: 'Apple Music', matches: ['https://music.apple.com/*'] },
+	{
+		id: 'amazon-music',
+		name: 'Amazon Music',
+		matches: ['com', 'co.uk', 'de', 'fr', 'it', 'es', 'ca', 'com.au', 'co.jp', 'in', 'com.br', 'com.mx'].map(
+			(tld) => `https://music.amazon.${tld}/*`,
+		),
+	},
+	{ id: 'deezer', name: 'Deezer', matches: ['https://www.deezer.com/*'] },
+	{ id: 'soundcloud', name: 'SoundCloud', matches: ['https://soundcloud.com/*'] },
+	{ id: 'qobuz', name: 'Qobuz', matches: ['https://play.qobuz.com/*'] },
 ];
 
 // --- The user's choice -------------------------------------------------------------------------

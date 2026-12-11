@@ -7,7 +7,9 @@ Rescrobbled scrobbles whatever the browser plays, but the browser doesn't say wh
 1. **In the browser**, a script puts an invisible character at the start of the title of every track played on the sites you turn on.
 2. **In rescrobbled**, a filter scrobbles only the titles that start with that character, and removes it.
 
-It knows **Tidal**, **YouTube Music** and **Bandcamp**, and you can [add others](#adding-a-site). In the add-on you turn each on or off.
+It knows **Tidal**, **YouTube Music**, **Bandcamp**, **Spotify**, **Apple Music**, **Amazon Music**, **Deezer**, **SoundCloud** and **Qobuz**, and you can [add others](#adding-a-site). In the add-on you turn each on or off; Tidal, YouTube Music and Bandcamp are on at first.
+
+**Don't turn on a service that already scrobbles by a Last.fm link of its own**, as Spotify can, or each track is counted twice.
 
 A second script, **Media info**, supplies the title, artist and album on sites that don't give them to the browser: Bandcamp's album and track pages, for now. Installed as a userscript, it is useful without rescrobbled too, since your desktop's media controls then show the right track.
 
@@ -45,7 +47,7 @@ With a userscript manager such as [Violentmonkey](https://violentmonkey.github.i
 3. For Bandcamp, also install [Media info for music sites](https://greasyfork.org/en/scripts/610160-media-info-for-music-sites).
 4. Reload any music tab already open. If Bandcamp's first page after installing shows no details, reload that one too.
 
-The script runs on every service it knows. To leave one out, add its address as an exclude in the script's settings in your userscript manager, such as `https://music.youtube.com/*` for YouTube Music.
+The script runs on every service it knows. To leave one out, add its address as an exclude in the script's settings in your userscript manager, such as `https://open.spotify.com/*` for Spotify.
 
 The add-on runs only on the sites you turn on. It asks for access to one site at a time, when you turn it on, and gives it back when you turn the site off; Tidal, YouTube Music and Bandcamp it can reach from installation, as before. A userscript manager, by contrast, can usually reach every site you visit.
 
@@ -67,6 +69,8 @@ If they show the page's title instead, the site also needs a function in `SITES`
 ## Limits
 
 - Media info covers only Bandcamp's album and track pages. An artist's page on an address of its own, rather than `bandcamp.com`, has to be [added](#adding-a-site).
+- SoundCloud gives the uploader as the artist, so a track uploaded by a label or a fan is scrobbled under their name.
+- Amazon Music is listed under its main country addresses; another can be [added](#adding-a-site).
 - Bandcamp's details come from its pages, so a redesign can break them until the script is updated.
 - Media info notices a track when an audio or video element on the page starts playing. A player that works differently needs more than a function in `SITES`.
 - Players embedded in another site's page aren't covered.
