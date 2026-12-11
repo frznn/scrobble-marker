@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Scrobble marker",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Marks the tracks played on the music sites you choose, so that rescrobbled's filter can scrobble only those.",
 	"homepage_url": "https://github.com/frznn/scrobble-marker",
 	"minimum_chrome_version": "111",

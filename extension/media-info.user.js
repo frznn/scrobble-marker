@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Media info for music sites
 // @namespace    https://github.com/frznn/scrobble-marker
-// @version      1.0.0
+// @version      1.1.0
 // @description  Gives the browser the title, artist and album of the track playing on sites that do not announce it themselves. Bandcamp for now.
 // @author       frznn
 // @license      MIT

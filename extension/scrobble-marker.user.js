@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Scrobble marker
 // @namespace    https://github.com/frznn/scrobble-marker
-// @version      1.0.0
+// @version      1.1.0
 // @description  Marks the tracks played on Tidal, YouTube Music, Bandcamp, Spotify, Apple Music, Amazon Music, Deezer, SoundCloud and Qobuz, so that rescrobbled's filter can scrobble only those (Linux).
 // @author       frznn
 // @license      MIT
